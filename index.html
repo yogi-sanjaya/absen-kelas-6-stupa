@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absen Digital STUPA</title>
+    <link rel="icon" type="image/jpeg" href="favicon.jpeg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Menambahkan Font Modern: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Terapkan font modern ke seluruh body */
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            position: relative;
+            overflow-x: hidden; 
+        }
+
+        /* Background dengan efek blur yang elegan */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('bg.jpeg') no-repeat center center; 
+            background-size: cover;
+            filter: blur(0.5px); /* Sedikit dinaikkan blurnya agar glassmorphism menonjol */
+            transform: scale(1.05); 
+            z-index: -1; 
+        }
+
+        /* Kustomisasi scrollbar agar lebih rapi */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(203, 213, 225, 0.5); border-radius: 20px; }
+    </style>
+</head>
+<body class="text-slate-700 min-h-screen flex items-center justify-center p-4 sm:p-6">
+
+    <!-- Penerapan Glassmorphism: bg-white/70, backdrop-blur-xl, shadow-2xl, border-white/50 -->
+    <main class="w-full max-w-lg bg-white/70 backdrop-blur-xl rounded-[2.5rem] shadow-2xl border border-white/50 overflow-hidden relative transition-all">
+        
+        <!-- Header Harmonis: Transparan dan Bersih -->
+        <div class="p-8 pb-6 text-center flex flex-col items-center relative overflow-hidden rounded-t-[2rem] border-b border-white/30 bg-white/30">
+            <!-- Lingkaran dekoratif yang lebih soft -->
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-sky-200 rounded-full opacity-30 blur-2xl"></div>
+            <div class="absolute -bottom-10 -left-10 w-24 h-24 bg-blue-200 rounded-full opacity-30 blur-2xl"></div>
+            
+            <div class="w-28 h-28 bg-white/90 p-3 rounded-[2rem] shadow-xl border border-white/50 mb-4 flex items-center justify-center relative z-10 hover:scale-105 transition-transform duration-300">
+                <img src="logostupa.png" alt="Logo Sekolah" class="w-full h-full object-contain">
+            </div>
+            <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight relative z-10">Halo, Anak Hebat! 👋</h1>
+            <p class="text-sky-800 font-bold text-sm mt-2 tracking-wide bg-white/60 px-5 py-1.5 rounded-full inline-block relative z-10 shadow-sm border border-white/50">🏫 Kelas 6 SDN 7 Pedungan</p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-7 bg-transparent">
+            
+            <div id="loadingStatus" class="p-4 bg-white/80 backdrop-blur text-sky-700 text-center rounded-2xl border border-sky-100 shadow-sm text-sm font-bold flex items-center justify-center gap-3">
+                <span class="w-5 h-5 border-4 border-sky-600 border-t-transparent rounded-full animate-spin"></span>
+                Menyiapkan daftar nama... 🚀
+            </div>
+
+            <form id="absenForm" class="space-y-6 hidden">
+                
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">1. Kamu kelas berapa? 🎒</label>
+                    <select id="kelasSiswa" required class="w-full bg-white/80 border border-white/60 rounded-2xl p-4 focus:outline-none focus:border-sky-400 focus:ring-4 focus:ring-sky-100/50 text-slate-700 font-semibold text-lg transition-all appearance-none cursor-pointer shadow-sm text-center hover:bg-white">
+                        <option value="">-- Ketuk untuk pilih kelas --</option>
+                        <option value="6A">Kelas 6A</option>
+                        <option value="6B">Kelas 6B</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">2. Siapa namamu? 👦👧</label>
+                    <select id="namaSiswa" required disabled class="w-full bg-white/40 border border-white/30 rounded-2xl p-4 focus:outline-none focus:border-sky-400 focus:ring-4 focus:ring-sky-100/50 text-slate-400 font-semibold text-lg transition-all appearance-none cursor-not-allowed text-center">
+                        <option value="">-- Pilih kelas dulu ya! --</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">3. Gimana kabarmu hari ini? 🌟</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="status" value="Hadir" required class="peer hidden">
+                            <div class="text-center p-4 rounded-2xl border border-white/60 bg-white/60 peer-checked:bg-emerald-500 peer-checked:border-emerald-500 peer-checked:text-white hover:bg-white transition-all duration-300 font-bold text-slate-500 peer-checked:shadow-lg peer-checked:shadow-emerald-500/30 peer-checked:-translate-y-1">
+                                <div class="text-2xl mb-1">😃</div>
+                                Hadir
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="status" value="Sakit" required class="peer hidden">
+                            <div class="text-center p-4 rounded-2xl border border-white/60 bg-white/60 peer-checked:bg-amber-500 peer-checked:border-amber-500 peer-checked:text-white hover:bg-white transition-all duration-300 font-bold text-slate-500 peer-checked:shadow-lg peer-checked:shadow-amber-500/30 peer-checked:-translate-y-1">
+                                <div class="text-2xl mb-1">🤒</div>
+                                Sakit
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="status" value="Izin" required class="peer hidden">
+                            <div class="text-center p-4 rounded-2xl border border-white/60 bg-white/60 peer-checked:bg-indigo-500 peer-checked:border-indigo-500 peer-checked:text-white hover:bg-white transition-all duration-300 font-bold text-slate-500 peer-checked:shadow-lg peer-checked:shadow-indigo-500/30 peer-checked:-translate-y-1">
+                                <div class="text-2xl mb-1">📝</div>
+                                Izin
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">4. Waktunya Selfie Pakai Seragam! 📸</label>
+                    <div id="cameraArea" class="w-full bg-slate-800 rounded-3xl overflow-hidden relative border-2 border-white/50 shadow-inner mb-3" style="height: 300px; display: none;">
+                        <video id="video" class="w-full h-full object-cover transform -scale-x-100" autoplay playsinline></video>
+                        <canvas id="canvas" class="hidden"></canvas>
+                    </div>
+                    <img id="photoPreview" class="w-full h-auto rounded-3xl hidden border-2 border-sky-400 mb-3 shadow-lg transform -scale-x-100" />
+                    
+                    <button type="button" id="btnBukaKamera" class="w-full bg-white/90 text-sky-600 font-bold py-4 px-4 rounded-2xl hover:bg-white hover:-translate-y-1 hover:shadow-lg transition-all duration-300 border border-white/50 shadow-sm flex justify-center items-center gap-2 text-lg">
+                        Buka Kamera
+                    </button>
+                    <button type="button" id="btnAmbilFoto" class="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold py-4 px-4 rounded-2xl hover:shadow-lg hover:shadow-rose-500/40 hover:-translate-y-1 transition-all duration-300 hidden flex justify-center items-center gap-2 text-lg">
+                        ✨ Jepret Sekarang! ✨
+                    </button>
+                </div>
+
+                <div id="alertMessage" class="hidden text-sm p-4 rounded-2xl font-bold text-center border backdrop-blur-sm"></div>
+                
+                <button type="submit" id="btnSubmit" class="w-full bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold py-4 px-4 rounded-2xl transition-all duration-300 opacity-50 cursor-not-allowed shadow-md text-xl mt-4" disabled>
+                    Kirim Absenku! 🚀
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // MASUKKAN URL WEB APP GOOGLE APPS SCRIPT YANG BARU DI BAWAH INI
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwoTz3bi3oAeFkYat7gWK7-FgYGtl3LZsFM17WOnPy83_Nt9ni9liUCD1vqJcp6Z4e3lQ/exec";
+        
+        let databaseSiswa = {};
+        const loadingStatus = document.getElementById('loadingStatus');
+        const absenForm = document.getElementById('absenForm');
+        const selectKelas = document.getElementById('kelasSiswa');
+        const selectNama = document.getElementById('namaSiswa');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            fetch(WEB_APP_URL)
+                .then(response => response.json())
+                .then(data => {
+                    databaseSiswa = data;
+                    loadingStatus.classList.add('hidden');
+                    absenForm.classList.remove('hidden');
+                })
+                .catch(error => {
+                    loadingStatus.className = "p-4 bg-white/80 backdrop-blur text-rose-600 text-center rounded-2xl border border-rose-200 text-sm font-bold shadow-sm";
+                    loadingStatus.innerText = "❌ Yah, gagal memuat data. Coba beritahu Bapak/Ibu Guru ya!";
+                });
+        });
+
+        selectKelas.addEventListener('change', function() {
+            const kelasPilihan = this.value;
+            selectNama.innerHTML = '<option value="">-- Ketuk untuk pilih namamu --</option>';
+            
+            if(kelasPilihan !== "" && databaseSiswa[kelasPilihan]) {
+                selectNama.disabled = false;
+                // Penyesuaian class saat aktif agar sesuai dengan desain glassmorphism
+                selectNama.classList.remove('bg-white/40', 'text-slate-400', 'cursor-not-allowed', 'border-white/30');
+                selectNama.classList.add('bg-white/90', 'text-slate-700', 'border-white/60', 'cursor-pointer', 'shadow-sm', 'hover:bg-white');
+                
+                databaseSiswa[kelasPilihan].forEach(siswa => {
+                    let option = document.createElement('option');
+                    let dataSiswa = {...siswa, kelas: kelasPilihan};
+                    option.value = JSON.stringify(dataSiswa);
+                    option.text = siswa.nama;
+                    selectNama.appendChild(option);
+                });
+            } else {
+                selectNama.disabled = true;
+                selectNama.innerHTML = '<option value="">-- Pilih kelas dulu ya! --</option>';
+                // Penyesuaian class saat dinonaktifkan
+                selectNama.classList.add('bg-white/40', 'text-slate-400', 'cursor-not-allowed', 'border-white/30');
+                selectNama.classList.remove('bg-white/90', 'text-slate-700', 'border-white/60', 'cursor-pointer', 'shadow-sm', 'hover:bg-white');
+            }
+            cekTombolKirim();
+        });
+
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const photoPreview = document.getElementById('photoPreview');
+        const btnBukaKamera = document.getElementById('btnBukaKamera');
+        const btnAmbilFoto = document.getElementById('btnAmbilFoto');
+        const btnSubmit = document.getElementById('btnSubmit');
+        const cameraArea = document.getElementById('cameraArea');
+        
+        let compressedPhotoData = null;
+        let stream = null;
+
+        btnBukaKamera.addEventListener('click', async () => {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+                video.srcObject = stream;
+                cameraArea.style.display = 'block';
+                photoPreview.classList.add('hidden');
+                btnBukaKamera.classList.add('hidden');
+                btnAmbilFoto.classList.remove('hidden');
+            } catch (err) {
+                alert("Aduh, kamera tidak bisa dibuka. Jangan lupa klik 'Allow' atau 'Izinkan' ya!");
+            }
+        });
+
+        btnAmbilFoto.addEventListener('click', () => {
+            canvas.width = 320; 
+            canvas.height = 426;
+            const context = canvas.getContext('2d');
+            
+            context.translate(canvas.width, 0);
+            context.scale(-1, 1);
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            compressedPhotoData = canvas.toDataURL('image/jpeg', 0.4); 
+            
+            photoPreview.src = compressedPhotoData;
+            photoPreview.classList.remove('hidden');
+            cameraArea.style.display = 'none';
+            
+            stream.getTracks().forEach(track => track.stop());
+            
+            btnAmbilFoto.classList.add('hidden');
+            btnBukaKamera.classList.remove('hidden');
+            btnBukaKamera.innerHTML = `🔄 Ulangi Foto`;
+            
+            cekTombolKirim();
+        });
+
+        selectNama.addEventListener('change', cekTombolKirim);
+
+        function cekTombolKirim() {
+            if(selectNama.value !== "" && compressedPhotoData !== null) {
+                btnSubmit.disabled = false;
+                // Mengaktifkan efek hover dan bayangan saat tombol siap diklik
+                btnSubmit.classList.remove('opacity-50', 'cursor-not-allowed');
+                btnSubmit.classList.add('hover:-translate-y-1', 'hover:shadow-xl', 'hover:shadow-blue-500/40');
+            } else {
+                btnSubmit.disabled = true;
+                btnSubmit.classList.add('opacity-50', 'cursor-not-allowed');
+                btnSubmit.classList.remove('hover:-translate-y-1', 'hover:shadow-xl', 'hover:shadow-blue-500/40');
+            }
+        }
+
+        absenForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const alertMsg = document.getElementById('alertMessage');
+            btnSubmit.disabled = true;
+            btnSubmit.classList.add('opacity-50', 'cursor-not-allowed');
+            btnSubmit.classList.remove('hover:-translate-y-1', 'hover:shadow-xl', 'hover:shadow-blue-500/40');
+            btnSubmit.innerText = "Tunggu ya, sedang dikirim... ⏳";
+            
+            const dataSiswaTerpilih = JSON.parse(selectNama.value);
+            const statusTerpilih = document.querySelector('input[name="status"]:checked').value;
+
+            const payload = {
+                nama: dataSiswaTerpilih.nama,
+                kelas: dataSiswaTerpilih.kelas,
+                nis: dataSiswaTerpilih.nis,
+                nisn: dataSiswaTerpilih.nisn,
+                status: statusTerpilih,
+                foto: compressedPhotoData
+            };
+
+            fetch(WEB_APP_URL, {
+                method: 'POST',
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(result => {
+                alertMsg.classList.remove('hidden', 'bg-rose-100/90', 'text-rose-700', 'border-rose-200');
+                if(result.status === "success") {
+                    alertMsg.classList.add('bg-green-100/90', 'text-green-800', 'border-green-300');
+                    alertMsg.innerText = "🎉 Hore! Absenmu berhasil terkirim. Selamat belajar!";
+                    setTimeout(() => { window.location.reload(); }, 2500);
+                } else {
+                    alertMsg.classList.add('bg-rose-100/90', 'text-rose-700', 'border-rose-300');
+                    alertMsg.innerText = "❌ Ups: " + result.message;
+                    btnSubmit.innerText = "Kirim Absenku! 🚀";
+                    btnSubmit.disabled = false;
+                    btnSubmit.classList.remove('opacity-50', 'cursor-not-allowed');
+                    btnSubmit.classList.add('hover:-translate-y-1', 'hover:shadow-xl', 'hover:shadow-blue-500/40');
+                }
+            })
+            .catch(error => {
+                alertMsg.classList.remove('hidden');
+                alertMsg.classList.add('bg-rose-100/90', 'text-rose-700', 'border-rose-300');
+                alertMsg.innerText = "❌ Koneksi terputus. Cek internetmu dan coba lagi ya!";
+                btnSubmit.disabled = false;
+                btnSubmit.innerText = "Kirim Absenku! 🚀";
+                btnSubmit.classList.remove('opacity-50', 'cursor-not-allowed');
+                btnSubmit.classList.add('hover:-translate-y-1', 'hover:shadow-xl', 'hover:shadow-blue-500/40');
+            });
+        });
+    </script>
+</body>
+</html>
